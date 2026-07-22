@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Noto Naskh Arabic", serif;
+  --shadow-neo: 8px 8px 0px 0px #064E3B;
+  --shadow-neo-black: 6px 6px 0px 0px #0f172a;
+  --shadow-neo-sm: 4px 4px 0px 0px #064E3B;
+  --shadow-neo-sm-black: 3px 3px 0px 0px #0f172a;
+}
+
+/* Dark Mode Overrides */
+.dark {
+  color-scheme: dark;
+}
+
+/* Base backgrounds and text colors */
+.dark body,
+.dark .min-h-screen:not(.bg-emerald-950):not(.bg-[#064E3B]) {
+  background-color: #0b0f19 !important; /* custom deep dark navy/slate */
+  color: #f1f5f9 !important;
+}
+
+.dark main {
+  background-color: #0b0f19 !important;
+}
+
+/* White cards -> Slate 900 */
+.dark .bg-white {
+  background-color: #111827 !important; /* slate-900 */
+  color: #f1f5f9 !important;
+}
+
+/* Borders */
+.dark .border-slate-900 {
+  border-color: #374151 !important; /* slate-700 */
+}
+
+.dark .border-slate-200,
+.dark .border-slate-150,
+.dark .border-slate-100 {
+  border-color: #1f2937 !important; /* slate-800 */
+}
+
+/* Neo shadows in dark mode */
+.dark .shadow-neo {
+  box-shadow: 8px 8px 0px 0px #10b981 !important; /* gorgeous emerald shadow in dark mode! */
+}
+
+.dark .shadow-neo-black {
+  box-shadow: 6px 6px 0px 0px #020617 !important;
+}
+
+.dark .shadow-neo-sm-black {
+  box-shadow: 3px 3px 0px 0px #020617 !important;
+}
+
+/* Text variations */
+.dark .text-slate-900,
+.dark .text-slate-800 {
+  color: #f9fafb !important; /* slate-50 */
+}
+
+.dark .text-slate-700 {
+  color: #f3f4f6 !important; /* slate-100 */
+}
+
+.dark .text-slate-600 {
+  color: #e5e7eb !important; /* slate-200 */
+}
+
+.dark .text-slate-500 {
+  color: #9ca3af !important; /* slate-400 */
+}
+
+.dark .text-slate-400 {
+  color: #6b7280 !important; /* slate-500 */
+}
+
+/* Specific component containers */
+.dark .bg-slate-50,
+.dark .bg-slate-100/50,
+.dark .bg-slate-50/50,
+.dark .bg-slate-100 {
+  background-color: #1f2937 !important; /* slate-800 */
+}
+
+.dark .bg-slate-200 {
+  background-color: #374151 !important; /* slate-700 */
+}
+
+/* Inputs and Select fields */
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.dark select,
+.dark textarea {
+  background-color: #1f2937 !important; /* slate-800 */
+  border-color: #374151 !important; /* slate-700 */
+  color: #f9fafb !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+/* Table styling */
+.dark thead {
+  background-color: #1f2937 !important;
+}
+
+.dark th {
+  color: #e5e7eb !important;
+  border-color: #374151 !important;
+}
+
+.dark td {
+  border-color: #1f2937 !important;
+}
+
+.dark tr:hover {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Specific elements like dialogs or secondary action boxes */
+.dark .bg-emerald-50,
+.dark .bg-emerald-50/30 {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+  border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+.dark .text-emerald-800,
+.dark .text-emerald-850 {
+  color: #34d399 !important; /* emerald-400 */
+}
+
+.dark .text-emerald-700 {
+  color: #6ee7b7 !important; /* emerald-300 */
+}
+
+.dark .bg-blue-50,
+.dark .bg-blue-100 {
+  background-color: rgba(59, 130, 246, 0.1) !important;
+  color: #60a5fa !important;
+}
+
+.dark .bg-amber-50,
+.dark .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+  color: #fbbf24 !important;
+}
+
+.dark .bg-purple-50,
+.dark .bg-purple-100 {
+  background-color: rgba(139, 92, 246, 0.1) !important;
+  color: #c084fc !important;
+}
+
+.dark .text-blue-800 {
+  color: #60a5fa !important;
+}
+
+.dark .text-amber-800 {
+  color: #fbbf24 !important;
+}
+
+.dark .text-purple-800 {
+  color: #c084fc !important;
+}
+
+/* Jawi typography */
+.dark .font-arabic {
+  color: #f9fafb !important;
+}
+
+/* RPT/RPH Viewer items */
+.dark .bg-amber-50\/40 {
+  background-color: rgba(245, 158, 11, 0.05) !important;
+}
+
+.dark .bg-emerald-50\/40 {
+  background-color: rgba(16, 185, 129, 0.05) !important;
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "AI RPH Pendidikan Islam KSSM",
+  "description": "Sistem penjanaan Rancangan Pengajaran Harian (RPH) Pendidikan Islam KSSM Tingkatan 1-5 automatik untuk guru sekolah menengah Malaysia dengan sokongan OCR Jawi dan kecerdasan buatan Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Profil Guru",
+      "type": "object",
+      "properties": {
+        "nama_guru": { "type": "string" },
+        "nama_sekolah": { "type": "string" },
+        "kod_sekolah": { "type": "string" },
+        "mata_pelajaran": { "type": "string" },
+        "tahun_akademik": { "type": "string" },
+        "logo_sekolah": { "type": "string" }
+      },
+      "required": ["nama_guru", "nama_sekolah"]
+    },
+    "ScheduleSlot": {
+      "title": "ScheduleSlot",
+      "description": "Jadual Waktu",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "tingkatan": { "type": "number" },
+        "kelas": { "type": "string" },
+        "hari": { "type": "string" },
+        "masa_mula": { "type": "string" },
+        "masa_tamat": { "type": "string" },
+        "jam_seminggu": { "type": "number" }
+      },
+      "required": ["id", "tingkatan", "kelas", "hari", "masa_mula", "masa_tamat"]
+    },
+    "RPTEntry": {
+      "title": "RPTEntry",
+      "description": "Rancangan Pengajaran Tahunan",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "minggu": { "type": "string" },
+        "tarikh": { "type": "string" },
+        "tingkatan": { "type": "number" },
+        "bidang": { "type": "string" },
+        "tajuk_jawi": { "type": "string" },
+        "tajuk_rumi": { "type": "string" },
+        "standard_kandungan": { "type": "string" },
+        "standard_pembelajaran": { "type": "string" }
+      },
+      "required": ["id", "minggu", "tingkatan", "bidang", "tajuk_rumi"]
+    },
+    "RPH": {
+      "title": "RPH",
+      "description": "Rancangan Pengajaran Harian",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "rptId": { "type": "string" },
+        "minggu": { "type": "string" },
+        "tarikh": { "type": "string" },
+        "hari": { "type": "string" },
+        "masa": { "type": "string" },
+        "tingkatan": { "type": "number" },
+        "kelas": { "type": "string" },
+        "bidang": { "type": "string" },
+        "tajuk": { "type": "string" },
+        "tajuk_jawi": { "type": "string" },
+        "standard_kandungan": { "type": "string" },
+        "standard_pembelajaran": { "type": "string" },
+        "objektif_pembelajaran": { "type": "array" },
+        "kriteria_kejayaan": { "type": "array" },
+        "pengetahuan_sedia_ada": { "type": "string" },
+        "bbm": { "type": "array" },
+        "kaedah_pdp": { "type": "array" },
+        "pak21": { "type": "array" },
+        "kbat": { "type": "array" },
+        "emk": { "type": "array" },
+        "pentaksiran": { "type": "array" },
+        "nilai_murni": { "type": "array" },
+        "refleksi": { "type": "string" }
+      },
+      "required": ["id", "minggu", "tarikh", "hari", "masa", "tingkatan", "kelas", "bidang", "tajuk"]
+    },
+    "UserDoc": {
+      "title": "UserDoc",
+      "description": "Dokumen State Pengguna",
+      "type": "object",
+      "properties": {
+        "profile": { "$ref": "#/definitions/TeacherProfile" },
+        "schedules": { "type": "array" },
+        "rptEntries": { "type": "array" },
+        "rphs": { "type": "array" }
+      }
+    },
+    "SettingsDoc": {
+      "title": "SettingsDoc",
+      "description": "Tetapan Pengguna",
+      "type": "object",
+      "properties": {
+        "theme": { "type": "string" },
+        "language": { "type": "string" },
+        "defaultForm": { "type": "string" },
+        "rphTemplate": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserDoc",
+      "description": "Data state dan profil bagi setiap pengguna"
+    },
+    "settings/{userId}": {
+      "schema": "SettingsDoc",
+      "description": "Tetapan tema dan konfigurasi bagi setiap pengguna"
+    },
+    "rph/{userId}/documents/{documentId}": {
+      "schema": "RPH",
+      "description": "Dokumen RPH individu bagi setiap pengguna"
+    }
+  }
+}
